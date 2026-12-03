@@ -1,0 +1,1181 @@
+/* Malandro & Mané — game styles. Colors come from the tokens in src/styles.css.
+   Every size inside the screen is a multiple of --u (1px on a 360x640 screen),
+   so the whole game scales to fit one screen with no scrolling. */
+
+.mm-stage {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(
+      120% 80% at 50% 0%,
+      color-mix(in oklab, var(--game-shell) 45%, var(--game-ink)),
+      var(--game-ink) 72%
+    ),
+    var(--game-ink);
+  color: var(--game-cream);
+  font-family: var(--game-font-ui);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.mm-console {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.mm-console-top,
+.mm-console-bottom {
+  display: none;
+}
+
+.mm-screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  container-type: size;
+  background: var(--game-night);
+}
+
+.mm-screen-inner {
+  --u: min(0.2778cqw, 0.15625cqh);
+  --b: calc(var(--u) * 2.5);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100cqw, 72cqh);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  font-size: calc(var(--u) * 12);
+  line-height: 1.2;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+/* ---------- Desktop: handheld console ---------- */
+@media (min-width: 768px) and (min-height: 600px) {
+  .mm-console {
+    width: auto;
+    height: min(calc(100dvh - 40px), 940px);
+    aspect-ratio: 10 / 19;
+    padding: 14px 20px 0;
+    border-radius: 30px 30px 72px 72px;
+    background: linear-gradient(
+      160deg,
+      var(--game-shell-hi),
+      var(--game-shell) 38%,
+      var(--game-shell-lo)
+    );
+    box-shadow:
+      inset 0 4px 0 color-mix(in oklab, var(--game-shell-hi) 70%, white),
+      inset 0 -10px 0 var(--game-shell-lo),
+      inset 6px 0 0 color-mix(in oklab, var(--game-shell-hi) 50%, transparent),
+      inset -6px 0 0 color-mix(in oklab, var(--game-shell-lo) 70%, transparent),
+      0 0 0 4px var(--game-ink),
+      0 40px 80px -30px black;
+  }
+
+  .mm-console-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 30px;
+    padding: 0 6px 8px;
+    font-family: var(--game-font-pixel);
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--game-cream) 75%, var(--game-shell));
+  }
+
+  .mm-console-led {
+    width: 8px;
+    height: 8px;
+    background: var(--game-red);
+    box-shadow:
+      0 0 0 2px var(--game-ink),
+      0 0 10px var(--game-red);
+  }
+
+  .mm-console-grill {
+    margin-left: auto;
+    width: 46px;
+    height: 10px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--game-ink) 0 4px,
+      transparent 4px 8px
+    );
+    opacity: 0.6;
+  }
+
+  .mm-screen {
+    border-radius: 6px;
+    box-shadow:
+      0 0 0 6px var(--game-ink),
+      0 0 0 8px var(--game-shell-lo),
+      0 0 0 10px color-mix(in oklab, var(--game-shell-hi) 60%, transparent);
+  }
+
+  .mm-console-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 112px;
+    padding: 10px 22px 0;
+  }
+
+  .mm-dpad {
+    position: relative;
+    width: 66px;
+    height: 66px;
+    background:
+      linear-gradient(var(--game-ink), var(--game-ink)) center / 22px 100% no-repeat,
+      linear-gradient(var(--game-ink), var(--game-ink)) center / 100% 22px no-repeat;
+    filter: drop-shadow(0 4px 0 var(--game-shell-lo));
+  }
+
+  .mm-dpad::after {
+    content: "";
+    position: absolute;
+    inset: 27px;
+    background: var(--game-shell-lo);
+  }
+
+  .mm-console-pills {
+    display: flex;
+    gap: 10px;
+    rotate: -20deg;
+    margin-top: 40px;
+  }
+
+  .mm-console-pills i {
+    width: 34px;
+    height: 9px;
+    border-radius: 6px;
+    background: var(--game-ink);
+    box-shadow: 0 2px 0 var(--game-shell-lo);
+  }
+
+  .mm-ab {
+    display: flex;
+    gap: 12px;
+    rotate: -20deg;
+  }
+
+  .mm-ab i {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-family: var(--game-font-pixel);
+    font-size: 10px;
+    font-style: normal;
+    color: var(--game-cream);
+    background: var(--game-red);
+    box-shadow:
+      inset 0 3px 0 var(--game-red-hi),
+      inset 0 -4px 0 var(--game-red-lo),
+      0 0 0 3px var(--game-ink),
+      0 6px 0 var(--game-shell-lo);
+  }
+}
+
+/* ---------- Backdrop ---------- */
+.mm-backdrop {
+  --mm-sky-0: var(--game-ink);
+  --mm-sky-1: color-mix(in oklab, var(--game-ink) 70%, var(--game-night));
+  --mm-sky-2: var(--game-night);
+  --mm-sky-3: color-mix(in oklab, var(--game-night) 65%, var(--game-shell));
+  --mm-sky-4: color-mix(in oklab, var(--game-night) 30%, var(--game-shell));
+  --mm-sky-5: color-mix(in oklab, var(--game-shell) 80%, var(--game-pink));
+  --mm-sky-6: color-mix(in oklab, var(--game-shell) 55%, var(--game-pink));
+  --mm-sky-7: color-mix(in oklab, var(--game-shell) 35%, var(--game-pink));
+  --mm-sky-8: color-mix(in oklab, var(--game-pink) 70%, var(--game-gold));
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mm-bd-star {
+  fill: var(--game-cream);
+}
+
+.mm-bd-twinkle {
+  animation: mm-twinkle 2.4s steps(2) infinite;
+}
+
+.mm-bd-moon {
+  fill: var(--game-cream);
+}
+
+.mm-bd-crater {
+  fill: color-mix(in oklab, var(--game-cream) 78%, var(--game-shell));
+}
+
+.mm-bd-far {
+  fill: color-mix(in oklab, var(--game-shell) 55%, var(--game-ink));
+}
+
+.mm-bd-near {
+  fill: color-mix(in oklab, var(--game-ink) 88%, var(--game-shell));
+}
+
+.mm-bd-window {
+  fill: var(--game-gold);
+  opacity: 0.85;
+}
+
+.mm-screen[data-screen="play"] .mm-backdrop {
+  opacity: 0.45;
+}
+
+/* ---------- Shared pieces ---------- */
+.mm-box {
+  --bg: var(--game-panel);
+  --hi: var(--game-panel-hi);
+  --lo: var(--game-panel-lo);
+  --bc: var(--game-ink);
+  background: var(--bg);
+  box-shadow:
+    0 calc(var(--b) * -1) 0 0 var(--bc),
+    0 var(--b) 0 0 var(--bc),
+    calc(var(--b) * -1) 0 0 0 var(--bc),
+    var(--b) 0 0 0 var(--bc),
+    inset calc(var(--b) * -1) calc(var(--b) * -1) 0 0 var(--lo),
+    inset var(--b) var(--b) 0 0 var(--hi);
+}
+
+.mm-btn {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mm-btn:focus-visible {
+  outline: calc(var(--u) * 2) solid var(--game-cream);
+  outline-offset: calc(var(--u) * 4);
+}
+
+.mm-btn:disabled {
+  cursor: default;
+}
+
+.mm-ico {
+  display: block;
+  width: calc(var(--u) * 14);
+  height: calc(var(--u) * 14);
+  flex: none;
+}
+
+.mm-chip {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  min-width: 0;
+  font-size: calc(var(--u) * 13);
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-chip-coin {
+  color: var(--game-gold);
+}
+
+.mm-btn-icon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 26);
+  height: calc(var(--u) * 26);
+  flex: none;
+  background: var(--game-panel);
+  box-shadow:
+    0 calc(var(--b) * -1) 0 0 var(--game-ink),
+    0 var(--b) 0 0 var(--game-ink),
+    calc(var(--b) * -1) 0 0 0 var(--game-ink),
+    var(--b) 0 0 0 var(--game-ink),
+    inset calc(var(--u) * -2) calc(var(--u) * -2) 0 0 var(--game-panel-lo),
+    inset calc(var(--u) * 2) calc(var(--u) * 2) 0 0 var(--game-panel-hi);
+}
+
+.mm-btn-icon:active {
+  translate: 0 calc(var(--u) * 1.5);
+}
+
+/* ---------- Splash ---------- */
+.mm-splash {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 14);
+  background: radial-gradient(
+    90% 60% at 50% 42%,
+    color-mix(in oklab, var(--game-night) 70%, var(--game-ink)),
+    var(--game-ink)
+  );
+  /* The dark paper covers the whole screen, even wider than the play column. */
+  box-shadow: 0 0 0 100cqw var(--game-ink);
+  animation: mm-fade-in 0.3s both;
+}
+
+.mm-splash-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.09;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.mm-splash-art {
+  position: relative;
+  width: calc(var(--u) * 250);
+  height: auto;
+  overflow: visible;
+}
+
+.mm-sketch {
+  fill: none;
+  stroke: var(--game-cream);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mm-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mm-draw 0.45s ease-out forwards;
+}
+
+.mm-d1 {
+  animation-delay: 0.15s;
+}
+.mm-d2 {
+  animation-delay: 0.5s;
+}
+.mm-d3 {
+  animation-delay: 0.85s;
+  animation-duration: 0.5s;
+}
+.mm-d4 {
+  animation-delay: 1.4s;
+  animation-duration: 0.25s;
+}
+.mm-d5 {
+  animation-delay: 1.65s;
+  animation-duration: 0.25s;
+}
+
+.mm-pupil {
+  fill: var(--game-gold);
+  stroke: none;
+  opacity: 0;
+  transform-origin: 110px 77px;
+  animation: mm-pop 0.25s 1.25s steps(3) forwards;
+}
+
+.mm-splash-brand {
+  font-family: var(--game-font-hand);
+  font-size: 34px;
+  font-weight: 600;
+  fill: var(--game-cream);
+  fill-opacity: 0;
+  stroke-width: 1;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation:
+    mm-write 0.8s 1.55s linear forwards,
+    mm-ink 0.35s 2.15s forwards;
+}
+
+.mm-loadbar {
+  position: relative;
+  width: calc(var(--u) * 180);
+  height: calc(var(--u) * 14);
+  padding: calc(var(--u) * 2.5);
+  background: var(--game-ink);
+  box-shadow:
+    0 calc(var(--b) * -1) 0 0 var(--game-cream),
+    0 var(--b) 0 0 var(--game-cream),
+    calc(var(--b) * -1) 0 0 0 var(--game-cream),
+    var(--b) 0 0 0 var(--game-cream);
+}
+
+.mm-loadbar-fill {
+  height: 100%;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--game-gold) 0 calc(var(--u) * 9),
+    transparent calc(var(--u) * 9) calc(var(--u) * 12.5)
+  );
+  clip-path: inset(0 100% 0 0);
+  animation: mm-load 2.7s 0.1s steps(14, end) forwards;
+}
+
+.mm-loadtext {
+  margin: 0;
+  font-family: var(--game-font-pixel);
+  font-size: calc(var(--u) * 8);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--game-cream) 70%, var(--game-night));
+}
+
+.mm-dots {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  width: 3ch;
+  animation: mm-dots 0.9s steps(4, end) infinite;
+}
+
+/* ---------- Home ---------- */
+.mm-home,
+.mm-play {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--u) * 12);
+  animation: mm-fade-in 0.35s both;
+}
+
+.mm-home {
+  gap: calc(var(--u) * 10);
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    color-mix(in oklab, var(--game-ink) 80%, transparent) 78%
+  );
+}
+
+.mm-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 3);
+}
+
+.mm-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+}
+
+.mm-topbar .mm-chip-coin {
+  padding: calc(var(--u) * 5) calc(var(--u) * 8);
+  background: color-mix(in oklab, var(--game-ink) 75%, transparent);
+  box-shadow:
+    0 calc(var(--b) * -1) 0 0 var(--game-ink),
+    0 var(--b) 0 0 var(--game-ink),
+    calc(var(--b) * -1) 0 0 0 var(--game-ink),
+    var(--b) 0 0 0 var(--game-ink);
+}
+
+.mm-lang {
+  display: flex;
+  background: var(--game-panel-lo);
+  box-shadow:
+    0 calc(var(--b) * -1) 0 0 var(--game-ink),
+    0 var(--b) 0 0 var(--game-ink),
+    calc(var(--b) * -1) 0 0 0 var(--game-ink),
+    var(--b) 0 0 0 var(--game-ink);
+}
+
+.mm-lang-btn {
+  min-width: calc(var(--u) * 32);
+  height: calc(var(--u) * 26);
+  padding: 0 calc(var(--u) * 5);
+  font-family: var(--game-font-pixel);
+  font-size: calc(var(--u) * 8);
+  color: color-mix(in oklab, var(--game-cream) 60%, var(--game-panel));
+}
+
+.mm-lang-btn[aria-pressed="true"] {
+  color: var(--game-ink);
+  background: var(--game-gold);
+  box-shadow:
+    inset calc(var(--u) * -2) calc(var(--u) * -2) 0 0 var(--game-gold-lo),
+    inset calc(var(--u) * 2) calc(var(--u) * 2) 0 0 color-mix(in oklab, var(--game-gold) 55%, white);
+}
+
+.mm-logo-wrap {
+  flex: 1.3;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 10);
+}
+
+.mm-logo {
+  --o: calc(var(--u) * 2.5);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  font-family: var(--game-font-pixel);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  animation: mm-float 3s steps(6) infinite;
+}
+
+.mm-logo-top,
+.mm-logo-bottom,
+.mm-logo-joiner {
+  text-shadow:
+    var(--o) 0 0 var(--game-ink),
+    calc(var(--o) * -1) 0 0 var(--game-ink),
+    0 calc(var(--o) * -1) 0 var(--game-ink),
+    var(--o) calc(var(--o) * -1) 0 var(--game-ink),
+    calc(var(--o) * -1) calc(var(--o) * -1) 0 var(--game-ink),
+    0 calc(var(--o) * 1.6) 0 var(--deep),
+    var(--o) calc(var(--o) * 1.6) 0 var(--deep),
+    calc(var(--o) * -1) calc(var(--o) * 1.6) 0 var(--deep),
+    0 calc(var(--o) * 2.8) 0 var(--game-ink),
+    var(--o) calc(var(--o) * 2.8) 0 var(--game-ink),
+    calc(var(--o) * -1) calc(var(--o) * 2.8) 0 var(--game-ink),
+    0 calc(var(--o) * 4.4) 0 color-mix(in oklab, var(--game-ink) 55%, transparent);
+}
+
+.mm-logo-top {
+  --deep: var(--game-gold-lo);
+  font-size: calc(var(--u) * 34);
+  color: var(--game-gold);
+}
+
+.mm-logo-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+}
+
+.mm-logo-joiner {
+  --deep: var(--game-red-lo);
+  font-size: calc(var(--u) * 22);
+  color: var(--game-cream);
+}
+
+.mm-logo-bottom {
+  --deep: color-mix(in oklab, var(--game-teal) 55%, var(--game-ink));
+  font-size: calc(var(--u) * 34);
+  color: var(--game-teal);
+}
+
+.mm-byline {
+  margin: calc(var(--u) * 8) 0 0;
+  padding: calc(var(--u) * 3) calc(var(--u) * 10);
+  font-size: calc(var(--u) * 13);
+  letter-spacing: 0.08em;
+  color: var(--game-cream);
+  background: color-mix(in oklab, var(--game-ink) 70%, transparent);
+}
+
+.mm-pick {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 9);
+}
+
+.mm-pick-title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--game-font-pixel);
+  font-size: calc(var(--u) * 8);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--game-cream);
+  text-shadow: 0 calc(var(--u) * 2) 0 var(--game-ink);
+}
+
+.mm-pick-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 14);
+  padding: 0 calc(var(--u) * 16);
+}
+
+.mm-card {
+  --bg: var(--game-panel-lo);
+  --hi: var(--game-panel);
+  --lo: var(--game-ink);
+  --bc: var(--game-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  padding: calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 9);
+  background: var(--bg);
+  box-shadow:
+    0 calc(var(--b) * -1) 0 0 var(--bc),
+    0 var(--b) 0 0 var(--bc),
+    calc(var(--b) * -1) 0 0 0 var(--bc),
+    var(--b) 0 0 0 var(--bc),
+    inset calc(var(--b) * -1) calc(var(--b) * -1) 0 0 var(--lo),
+    inset var(--b) var(--b) 0 0 var(--hi);
+}
+
+.mm-card-stage {
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  height: calc(var(--u) * 92);
+  padding-bottom: calc(var(--u) * 5);
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in oklab, var(--game-ink) 80%, var(--game-panel)) 0 calc(var(--u) * 10),
+      transparent calc(var(--u) * 10)
+    ),
+    radial-gradient(
+      70% 60% at 50% 75%,
+      color-mix(in oklab, var(--game-panel-hi) 60%, transparent),
+      transparent
+    ),
+    color-mix(in oklab, var(--game-ink) 55%, var(--game-panel-lo));
+}
+
+.mm-card-sprite {
+  width: calc(var(--u) * 64);
+  height: calc(var(--u) * 80);
+  filter: grayscale(0.85) brightness(0.7);
+}
+
+.mm-card-name {
+  font-family: var(--game-font-pixel);
+  font-size: calc(var(--u) * 8);
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--game-cream) 55%, var(--game-panel));
+}
+
+.mm-card[aria-checked="true"] {
+  --bg: var(--game-panel);
+  --hi: var(--game-panel-hi);
+  --lo: var(--game-panel-lo);
+  --bc: var(--game-gold);
+  translate: 0 calc(var(--u) * -3);
+}
+
+.mm-card[aria-checked="true"]::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--u) * -13);
+  left: 50%;
+  translate: -50% 0;
+  border: calc(var(--u) * 6) solid transparent;
+  border-top-color: var(--game-gold);
+  border-bottom-width: 0;
+  filter: drop-shadow(0 calc(var(--u) * 2) 0 var(--game-ink));
+  animation: mm-bob 0.8s steps(2) infinite;
+}
+
+.mm-card[aria-checked="true"] .mm-card-stage {
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in oklab, var(--game-gold-lo) 60%, var(--game-ink)) 0 calc(var(--u) * 10),
+      transparent calc(var(--u) * 10)
+    ),
+    radial-gradient(
+      70% 60% at 50% 75%,
+      color-mix(in oklab, var(--game-gold) 45%, transparent),
+      transparent
+    ),
+    color-mix(in oklab, var(--game-shell) 70%, var(--game-ink));
+}
+
+.mm-card[aria-checked="true"] .mm-card-sprite {
+  filter: none;
+  animation: mm-bob 0.7s steps(2) infinite;
+}
+
+.mm-card[aria-checked="true"] .mm-card-name {
+  color: var(--game-gold);
+}
+
+.mm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 16);
+  padding: calc(var(--u) * 6) calc(var(--u) * 4) calc(var(--u) * 4);
+}
+
+.mm-btn-arcade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  margin-bottom: calc(var(--u) * 7);
+  padding: calc(var(--u) * 14) calc(var(--u) * 8) calc(var(--u) * 12);
+  font-family: var(--game-font-pixel);
+  text-transform: uppercase;
+  color: var(--game-cream);
+  background: linear-gradient(
+    to bottom,
+    var(--game-red-hi) 0 calc(var(--u) * 5),
+    var(--game-red) calc(var(--u) * 5)
+  );
+  box-shadow:
+    0 calc(var(--b) * -1) 0 0 var(--game-ink),
+    calc(var(--b) * -1) 0 0 0 var(--game-ink),
+    var(--b) 0 0 0 var(--game-ink),
+    0 calc(var(--u) * 7) 0 0 var(--game-red-lo),
+    calc(var(--b) * -1) calc(var(--u) * 7) 0 0 var(--game-ink),
+    var(--b) calc(var(--u) * 7) 0 0 var(--game-ink),
+    0 calc(var(--u) * 7 + var(--b)) 0 0 var(--game-ink),
+    inset calc(var(--b) * -1) 0 0 0 color-mix(in oklab, var(--game-red) 70%, var(--game-red-lo)),
+    inset var(--b) 0 0 0 var(--game-red-hi);
+  animation: mm-glow 1.6s steps(2) infinite;
+}
+
+.mm-btn-arcade:active {
+  translate: 0 calc(var(--u) * 5);
+  box-shadow:
+    0 calc(var(--b) * -1) 0 0 var(--game-ink),
+    calc(var(--b) * -1) 0 0 0 var(--game-ink),
+    var(--b) 0 0 0 var(--game-ink),
+    0 calc(var(--u) * 2) 0 0 var(--game-red-lo),
+    calc(var(--b) * -1) calc(var(--u) * 2) 0 0 var(--game-ink),
+    var(--b) calc(var(--u) * 2) 0 0 var(--game-ink),
+    0 calc(var(--u) * 2 + var(--b)) 0 0 var(--game-ink);
+  animation: none;
+}
+
+.mm-arcade-main {
+  font-size: calc(var(--u) * 17);
+  text-shadow: 0 calc(var(--u) * 2.5) 0 var(--game-red-lo);
+}
+
+.mm-arcade-sub {
+  font-size: calc(var(--u) * 9);
+  color: var(--game-gold);
+  text-shadow: 0 calc(var(--u) * 2) 0 var(--game-red-lo);
+}
+
+.mm-soon-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 12);
+}
+
+.mm-btn-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 5);
+  min-height: calc(var(--u) * 50);
+  padding: calc(var(--u) * 7) calc(var(--u) * 6);
+  background: color-mix(in oklab, var(--game-panel-lo) 88%, transparent);
+  box-shadow:
+    0 calc(var(--b) * -1) 0 0 var(--game-ink),
+    0 var(--b) 0 0 var(--game-ink),
+    calc(var(--b) * -1) 0 0 0 var(--game-ink),
+    var(--b) 0 0 0 var(--game-ink),
+    inset calc(var(--u) * -2) calc(var(--u) * -2) 0 0 var(--game-ink),
+    inset calc(var(--u) * 2) calc(var(--u) * 2) 0 0 var(--game-panel);
+}
+
+.mm-soon-label {
+  font-size: calc(var(--u) * 12.5);
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  color: color-mix(in oklab, var(--game-cream) 72%, var(--game-panel));
+}
+
+.mm-soon-tag {
+  padding: calc(var(--u) * 2) calc(var(--u) * 5);
+  font-family: var(--game-font-pixel);
+  font-size: calc(var(--u) * 5.5);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--game-teal);
+  background: var(--game-ink);
+}
+
+/* ---------- Game screen ---------- */
+.mm-play {
+  gap: calc(var(--u) * 12);
+}
+
+.mm-hud {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 9);
+}
+
+.mm-hud-life {
+  --bg: var(--game-panel-lo);
+  --hi: var(--game-panel);
+  --lo: var(--game-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 6);
+  padding: calc(var(--u) * 7) calc(var(--u) * 9);
+}
+
+.mm-hud-life .mm-chip {
+  font-size: calc(var(--u) * 12.5);
+}
+
+.mm-hud-life .mm-btn-icon {
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+}
+
+.mm-hud-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 10) calc(var(--u) * 6) calc(var(--u) * 9);
+}
+
+.mm-meter {
+  --lvl: var(--game-green);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  min-width: 0;
+}
+
+.mm-meter[data-level="yellow"] {
+  --lvl: var(--game-yellow);
+}
+
+.mm-meter[data-level="red"] {
+  --lvl: var(--game-red);
+}
+
+.mm-meter-icon {
+  width: calc(var(--u) * 60);
+  height: calc(var(--u) * 60);
+  filter: drop-shadow(0 calc(var(--u) * 2.5) 0 color-mix(in oklab, var(--game-ink) 70%, transparent));
+}
+
+.mm-meter-outline rect {
+  fill: var(--game-ink);
+}
+
+.mm-meter-empty rect {
+  fill: color-mix(in oklab, var(--game-ink) 60%, var(--game-panel-lo));
+}
+.mm-meter-empty .mm-t-h,
+.mm-meter-empty .mm-t-c {
+  fill: color-mix(in oklab, var(--game-ink) 35%, var(--game-panel));
+}
+.mm-meter-empty .mm-t-s,
+.mm-meter-empty .mm-t-d {
+  fill: color-mix(in oklab, var(--game-ink) 85%, var(--game-panel-lo));
+}
+.mm-meter-empty .mm-t-b {
+  fill: var(--game-panel-hi);
+}
+
+.mm-meter-fill rect {
+  fill: var(--lvl);
+}
+.mm-meter-fill .mm-t-h,
+.mm-meter-fill .mm-t-c {
+  fill: color-mix(in oklab, var(--lvl) 55%, white);
+}
+.mm-meter-fill .mm-t-s {
+  fill: color-mix(in oklab, var(--lvl) 72%, black);
+}
+.mm-meter-fill .mm-t-d {
+  fill: color-mix(in oklab, var(--lvl) 58%, black);
+}
+.mm-meter-fill .mm-t-b {
+  fill: var(--game-cream);
+}
+
+.mm-meter-clip {
+  transition: y 0.35s steps(6);
+}
+
+.mm-meter[data-level="red"] .mm-meter-fill {
+  animation: mm-blink 0.7s steps(2, jump-none) infinite;
+}
+
+.mm-meter-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(var(--u) * 12.5);
+  font-weight: 600;
+  color: var(--game-cream);
+}
+
+.mm-meter-pct {
+  font-family: var(--game-font-pixel);
+  font-size: calc(var(--u) * 9);
+  color: var(--lvl);
+  text-shadow: 0 calc(var(--u) * 1.5) 0 var(--game-ink);
+}
+
+.mm-meter[data-level="red"] .mm-meter-pct {
+  animation: mm-blink 0.7s steps(2, jump-none) infinite;
+}
+
+.mm-scene {
+  --bg: var(--game-panel-lo);
+  --hi: var(--game-panel);
+  --lo: var(--game-ink);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--u) * 7);
+}
+
+.mm-scene-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 7);
+}
+
+.mm-btn-ghost,
+.mm-scene-tag {
+  padding: calc(var(--u) * 5) calc(var(--u) * 7);
+  font-family: var(--game-font-pixel);
+  font-size: calc(var(--u) * 7);
+  text-transform: uppercase;
+  color: var(--game-cream);
+  background: var(--game-ink);
+}
+
+.mm-btn-ghost:active {
+  color: var(--game-gold);
+}
+
+.mm-scene-tag {
+  color: var(--game-teal);
+}
+
+.mm-scene-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 18);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--game-cream) 4%, transparent) 0 calc(var(--u) * 2),
+      transparent calc(var(--u) * 2) calc(var(--u) * 6)
+    ),
+    radial-gradient(
+      80% 55% at 50% 45%,
+      color-mix(in oklab, var(--game-shell) 75%, var(--game-ink)),
+      color-mix(in oklab, var(--game-ink) 80%, var(--game-night))
+    );
+  box-shadow: inset 0 0 0 calc(var(--u) * 2.5) var(--game-ink);
+}
+
+.mm-corner {
+  position: absolute;
+  width: calc(var(--u) * 18);
+  height: calc(var(--u) * 18);
+  border: 0 solid color-mix(in oklab, var(--game-cream) 45%, transparent);
+}
+.mm-corner-tl {
+  top: calc(var(--u) * 12);
+  left: calc(var(--u) * 12);
+  border-top-width: calc(var(--u) * 3);
+  border-left-width: calc(var(--u) * 3);
+}
+.mm-corner-tr {
+  top: calc(var(--u) * 12);
+  right: calc(var(--u) * 12);
+  border-top-width: calc(var(--u) * 3);
+  border-right-width: calc(var(--u) * 3);
+}
+.mm-corner-bl {
+  bottom: calc(var(--u) * 12);
+  left: calc(var(--u) * 12);
+  border-bottom-width: calc(var(--u) * 3);
+  border-left-width: calc(var(--u) * 3);
+}
+.mm-corner-br {
+  bottom: calc(var(--u) * 12);
+  right: calc(var(--u) * 12);
+  border-bottom-width: calc(var(--u) * 3);
+  border-right-width: calc(var(--u) * 3);
+}
+
+.mm-scene-title,
+.mm-scene-note {
+  margin: 0;
+  text-align: center;
+}
+
+.mm-scene-title {
+  font-family: var(--game-font-pixel);
+  font-size: calc(var(--u) * 10);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--game-cream) 55%, var(--game-shell));
+}
+
+.mm-scene-note {
+  font-size: calc(var(--u) * 12.5);
+  color: color-mix(in oklab, var(--game-cream) 60%, var(--game-shell));
+}
+
+.mm-btn-gold {
+  margin-bottom: calc(var(--u) * 6);
+  padding: calc(var(--u) * 13) calc(var(--u) * 18) calc(var(--u) * 11);
+  font-family: var(--game-font-pixel);
+  font-size: calc(var(--u) * 11);
+  text-transform: uppercase;
+  color: var(--game-ink);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--game-gold) 55%, white) 0 calc(var(--u) * 4),
+    var(--game-gold) calc(var(--u) * 4)
+  );
+  box-shadow:
+    0 calc(var(--b) * -1) 0 0 var(--game-ink),
+    calc(var(--b) * -1) 0 0 0 var(--game-ink),
+    var(--b) 0 0 0 var(--game-ink),
+    0 calc(var(--u) * 6) 0 0 var(--game-gold-lo),
+    calc(var(--b) * -1) calc(var(--u) * 6) 0 0 var(--game-ink),
+    var(--b) calc(var(--u) * 6) 0 0 var(--game-ink),
+    0 calc(var(--u) * 6 + var(--b)) 0 0 var(--game-ink);
+}
+
+.mm-btn-gold:active {
+  translate: 0 calc(var(--u) * 4);
+  box-shadow:
+    0 calc(var(--b) * -1) 0 0 var(--game-ink),
+    calc(var(--b) * -1) 0 0 0 var(--game-ink),
+    var(--b) 0 0 0 var(--game-ink),
+    0 calc(var(--u) * 2) 0 0 var(--game-gold-lo),
+    calc(var(--b) * -1) calc(var(--u) * 2) 0 0 var(--game-ink),
+    var(--b) calc(var(--u) * 2) 0 0 var(--game-ink),
+    0 calc(var(--u) * 2 + var(--b)) 0 0 var(--game-ink);
+}
+
+/* ---------- Animations ---------- */
+@keyframes mm-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mm-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mm-write {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mm-ink {
+  to {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes mm-pop {
+  from {
+    opacity: 1;
+    scale: 0.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes mm-load {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mm-dots {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes mm-twinkle {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes mm-float {
+  50% {
+    translate: 0 calc(var(--u) * -4);
+  }
+}
+
+@keyframes mm-bob {
+  50% {
+    translate: 0 calc(var(--u) * -3);
+  }
+}
+
+@keyframes mm-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes mm-glow {
+  50% {
+    filter: brightness(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-logo,
+  .mm-btn-arcade,
+  .mm-bd-twinkle,
+  .mm-card[aria-checked="true"] .mm-card-sprite,
+  .mm-card[aria-checked="true"]::before {
+    animation: none;
+  }
+}
